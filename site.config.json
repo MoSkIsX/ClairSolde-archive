@@ -1,0 +1,32 @@
+{
+  "marque": "ClairSolde",
+  "domaine": "clairsolde.pages.dev",
+  "prix": {
+    "pack": "9 €",
+    "independantMois": "7 €",
+    "independantAn": "59 €",
+    "cabinetMois": "19 €"
+  },
+  "pages": {
+    "index.html": {
+      "titre": "Relevé bancaire PDF en Excel, vérifié au centime | ClairSolde",
+      "description": "Convertissez vos relevés bancaires PDF en Excel, CSV ou OFX. Chaque relevé est rapproché au centime, dans votre navigateur : le PDF n'est envoyé à aucun serveur.",
+      "robots": "index, follow"
+    },
+    "tarifs.html": {
+      "titre": "Tarifs envisagés : gratuit pendant la phase de test | ClairSolde",
+      "description": "ClairSolde est gratuit pendant la phase de test. Formules envisagées : Découverte 0 €, Pack {{prix.pack}}, Indépendant {{prix.independantMois}} par mois, Cabinet {{prix.cabinetMois}} par mois. Prix HT indicatifs.",
+      "robots": "index, follow"
+    },
+    "guide-releve-pdf-excel.html": {
+      "titre": "Relevé bancaire PDF en Excel : méthode et pièges | ClairSolde",
+      "description": "Transformer un relevé bancaire PDF en Excel exploitable : export de la banque, PDF texte ou scan, pièges de conversion, contrôle des soldes, choix du format.",
+      "robots": "index, follow"
+    },
+    "404.html": {
+      "titre": "Page introuvable | ClairSolde",
+      "description": "Cette page n'existe pas ou a été déplacée.",
+      "robots": "noindex"
+    }
+  }
+}

@@ -1,0 +1,111 @@
+<section class="page-tete" aria-labelledby="titre-page">
+  <div class="cadre">
+    <h1 id="titre-page">Convertir un relevé bancaire PDF en Excel&nbsp;: la méthode et les pièges</h1>
+  </div>
+</section>
+
+<div class="cadre page-tete-filet"></div>
+<div class="cadre lecture">
+  <nav class="sommaire" aria-labelledby="sommaire-titre" data-sommaire>
+    <p class="sommaire-titre" id="sommaire-titre">Dans ce guide</p>
+    <ol>
+      <li><a href="#export-banque">L'export de votre banque</a></li>
+      <li><a href="#pdf-texte">PDF texte ou scan</a></li>
+      <li><a href="#pieges">Les pièges de conversion</a></li>
+      <li><a href="#controle-soldes">Le contrôle des soldes</a></li>
+      <li><a href="#formats">Choisir le format</a></li>
+      <li><a href="#confidentialite-guide">La confidentialité</a></li>
+    </ol>
+  </nav>
+
+  <article class="prose">
+    <p class="chapo">
+      Un relevé PDF devient un fichier Excel exploitable quand chaque opération tient sur une ligne, avec sa date, son libellé et son montant dans le bon sens,
+      et quand les soldes tombent juste. Voici comment y arriver, avec ou sans outil.
+    </p>
+
+    <h2 id="export-banque">Commencez par l'export de votre banque, s'il existe</h2>
+    <p>
+      La plupart des banques proposent, dans l'espace client, un export des opérations récentes en CSV, OFX ou QIF. Quand il couvre la période voulue, c'est la
+      voie la plus simple.
+    </p>
+    <p>
+      Il ne suffit plus dans plusieurs cas&nbsp;: anciens relevés, compte clôturé, relevé transmis en PDF par un client ou un proche, export dont les colonnes
+      ne correspondent pas à votre logiciel.
+    </p>
+
+    <h2 id="pdf-texte">Vérifiez que le PDF contient du texte</h2>
+    <p>
+      Ouvrez le relevé et essayez de sélectionner un montant à la souris. Si la sélection fonctionne, le PDF contient du texte et peut être converti fidèlement.
+      Sinon, c'est une image&nbsp;: un scan ou une photo. Il faudrait alors une reconnaissance de caractères, moins fiable. Le plus sûr est de télécharger de
+      nouveau le relevé depuis l'espace client de la banque.
+    </p>
+
+    <h2 id="pieges">Les pièges d'une conversion «&nbsp;PDF vers Excel&nbsp;» générique</h2>
+    <ul>
+      <li>
+        <strong>Libellés sur plusieurs lignes.</strong> Un virement SEPA occupe souvent deux ou trois lignes. Un convertisseur générique en fait plusieurs
+        lignes Excel, dont certaines sans montant.
+      </li>
+      <li><strong>Débit et crédit mélangés.</strong> Selon la banque, les montants sont dans deux colonnes séparées ou dans une seule colonne signée.</li>
+      <li>
+        <strong>Colonne «&nbsp;Solde&nbsp;» prise pour un montant.</strong> Quand le relevé affiche le solde après chaque opération, un outil peu précis confond
+        les deux nombres.
+      </li>
+      <li>
+        <strong>Format des nombres.</strong> «&nbsp;1&nbsp;234,56&nbsp;» s'écrit avec une espace et une virgule. Un logiciel réglé en anglais peut le lire comme
+        du texte, ou mal le lire.
+      </li>
+      <li>
+        <strong>Année manquante.</strong> Beaucoup de relevés n'affichent que le jour et le mois. Sur un relevé de décembre à janvier, l'année doit changer au
+        bon moment.
+      </li>
+      <li><strong>Lignes de report.</strong> «&nbsp;Solde à reporter&nbsp;» et «&nbsp;report&nbsp;», en bas et en haut de page, ne sont pas des opérations.</li>
+    </ul>
+
+    <h2 id="controle-soldes">Le contrôle indispensable&nbsp;: les soldes</h2>
+    <p>Une conversion n'est fiable que si cette égalité est vraie&nbsp;:</p>
+    <p class="egalite">Solde initial + crédits &minus; débits = <u>solde final</u></p>
+    <p>
+      Si elle ne tombe pas juste au centime, une opération a été oubliée, comptée deux fois ou lue dans le mauvais sens. N'utilisez pas le fichier en
+      comptabilité avant de l'avoir corrigé. Quand le relevé affiche un solde après chaque opération, chaque ligne peut aussi être vérifiée une par une.
+    </p>
+
+    <h2 id="formats">Choisir le bon format de sortie</h2>
+    <ul>
+      <li><strong>Excel (.xlsx)</strong>&nbsp;: pour lire, trier, filtrer et faire des totaux.</li>
+      <li><strong>CSV français</strong> (point-virgule, virgule décimale)&nbsp;: pour Excel en français et la plupart des logiciels comptables français.</li>
+      <li><strong>CSV international</strong> (virgule, point décimal, dates AAAA-MM-JJ)&nbsp;: pour les outils réglés en anglais et les scripts.</li>
+      <li><strong>OFX</strong>&nbsp;: le format d'import bancaire standard, reconnu par de nombreux logiciels de comptabilité et de budget.</li>
+    </ul>
+
+    <h2 id="confidentialite-guide">Et la confidentialité&nbsp;?</h2>
+    <p>
+      Un relevé bancaire contient des données sensibles. Avant d'utiliser un convertisseur en ligne, vérifiez si le fichier est envoyé sur un serveur et combien
+      de temps il y reste. {{marque}} fait la conversion entièrement dans votre navigateur&nbsp;: le PDF n'est envoyé nulle part. Pour le vérifier, coupez votre
+      connexion après avoir chargé la page.
+    </p>
+
+    <p class="prose-appel">
+      <a class="btn btn-grand" href="/#atelier"
+        >Convertir un relevé avec {{marque}}<svg class="btn-fleche" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg
+      ></a>
+    </p>
+    <p class="mise-a-jour">Dernière mise à jour&nbsp;: 2 décembre 2026</p>
+  </article>
+</div>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Convertir un relevé bancaire PDF en Excel : la méthode et les pièges",
+    "description": "Comment transformer un relevé bancaire PDF en fichier Excel exploitable : export de la banque, PDF texte ou scan, pièges de conversion, contrôle des soldes et choix du format.",
+    "inLanguage": "fr-FR",
+    "mainEntityOfPage": "{{url}}/guide-releve-pdf-excel",
+    "image": "{{url}}/img/partage.png",
+    "author": { "@type": "Organization", "name": "{{marque}}", "url": "{{url}}/" },
+    "publisher": { "@type": "Organization", "name": "{{marque}}", "logo": { "@type": "ImageObject", "url": "{{url}}/img/embleme-180.png" } }
+  }
+</script>

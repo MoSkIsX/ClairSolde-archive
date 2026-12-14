@@ -1,0 +1,18 @@
+{
+  "name": "clairsolde",
+  "version": "2.0.0",
+  "description": "Site de ClairSolde, convertisseur de relevés bancaires PDF rapprochés au centime",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && node outils/serveur.mjs dist 8080",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

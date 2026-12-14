@@ -1,0 +1,44 @@
+<div class="formules-cadre" data-reveal="registre">
+  <table class="formules">
+    <caption class="visuellement-cache">
+      Formules envisagées après la phase de test, prix hors taxes indicatifs
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Formule</th>
+        <th scope="col">Pour qui</th>
+        <th scope="col">Comprend</th>
+        <th scope="col" class="formules-prix">Prix HT</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Découverte</th>
+        <td>Un besoin ponctuel</td>
+        <td>3 relevés par mois, exports Excel, CSV et OFX, contrôle des soldes</td>
+        <td class="formules-prix"><span class="prix">0 €</span></td>
+      </tr>
+      <tr>
+        <th scope="row">Pack ponctuel</th>
+        <td>Succession, dossier de prêt, reprise d'historique</td>
+        <td>20 relevés valables un an, fusion en un seul classeur</td>
+        <td class="formules-prix"><span class="prix">{{prix.pack}}</span><span class="prix-unite">une fois</span></td>
+      </tr>
+      <tr>
+        <th scope="row">Indépendant</th>
+        <td>Indépendants, TPE, trésoriers d'association</td>
+        <td>Relevés illimités en usage raisonnable, fusion de plusieurs relevés</td>
+        <td class="formules-prix">
+          <span class="prix">{{prix.independantMois}}</span
+          ><span class="prix-unite">par mois<br />ou {{prix.independantAn}} par an, soit {{economieAn}} d'économie</span>
+        </td>
+      </tr>
+      <tr class="formules-cabinet">
+        <th scope="row">Cabinet<span class="formules-note">Formule recommandée</span></th>
+        <td>Cabinets d'expertise comptable</td>
+        <td>Traitement par lots, exports adaptés aux logiciels comptables, support prioritaire</td>
+        <td class="formules-prix"><span class="prix prix-total">{{prix.cabinetMois}}</span><span class="prix-unite">par mois</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

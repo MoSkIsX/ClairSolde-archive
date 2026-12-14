@@ -1,0 +1,40 @@
+<section class="page-tete" aria-labelledby="titre-page">
+  <div class="cadre">
+    <h1 id="titre-page">Tarifs envisagés</h1>
+    <p class="intro">
+      {{marque}} est gratuit pendant la phase de test&nbsp;: rien n'est en vente aujourd'hui. Voici les prix prévus pour la suite. Ils sont indicatifs, et votre
+      avis peut les faire évoluer.
+    </p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0" aria-label="Formules">
+  <div class="cadre">
+    {{> formules}}
+    <p class="tarifs-note">Prix hors taxes, indicatifs. Aucun paiement n'est demandé pendant la phase de test.</p>
+  </div>
+</section>
+
+<section class="section tarifs" aria-labelledby="titre-inclus">
+  <div class="cadre inclus">
+    <div data-reveal>
+      <h2 id="titre-inclus">Inclus dans toutes les formules</h2>
+      <ul class="coches">
+        <li>Traitement local&nbsp;: vos relevés ne sont jamais envoyés</li>
+        <li>Rapprochement des soldes sur chaque relevé</li>
+        <li>Exports Excel, CSV français, CSV international et OFX</li>
+        <li>Sans engagement, résiliation à tout moment</li>
+      </ul>
+    </div>
+    <div data-reveal>
+      <h2>Ce qui était prévu</h2>
+      <p>Ces formules n'ont jamais été ouvertes&nbsp;: {{marque}} a fermé pendant sa phase de test. Le tableau reste ici comme trace de ce qui était prévu.</p>
+      <p style="margin-top: 28px">
+        <a class="btn btn-grand" href="/#atelier"
+          >Voir l'atelier<svg class="btn-fleche" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg
+        ></a>
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{titre}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta name="robots" content="{{robots}}" />
+    <link rel="canonical" href="{{url}}{{chemin}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="{{marque}}" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="{{titre}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:url" content="{{url}}{{chemin}}" />
+    <meta property="og:image" content="{{url}}/img/partage.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rapprochement d'un relevé : solde initial, crédits, débits et solde final concordant au centime" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#F4F4EF" />
+    <link rel="icon" href="/img/embleme.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/img/embleme-180.png" />
+    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script>
+      (function (d) {
+        d.classList.add('js');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('anim');
+          setTimeout(function () {
+            if (!d.hasAttribute('data-site')) d.classList.remove('anim');
+          }, 2500);
+        }
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <p class="archive">Archive : {{marque}} a fermé en décembre 2026.</p>
+    <header class="tete" data-tete>
+      <div class="cadre tete-in">
+        <a class="marque" href="/" aria-label="{{marque}}, accueil">
+          <svg class="marque-embleme" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+            <rect width="32" height="32" fill="#0D3A2B" />
+            <path d="M8.6 12.6l4.4 4.4 10.2-10.2" fill="none" stroke="#8CD6AF" stroke-width="2.6" stroke-linecap="square" />
+            <path d="M8 21.6h16M8 25.4h16" stroke="#F4F4EF" stroke-width="1.6" />
+          </svg>
+          <span class="marque-nom" translate="no">{{marque}}</span>
+        </a>
+        <nav class="nav" aria-label="Navigation principale">
+          <ul>
+            <li><a data-nav href="/#controle">Le contrôle</a></li>
+            <li><a data-nav href="/#confidentialite">Confidentialité</a></li>
+            <li><a data-nav href="/#cabinets">Cabinets</a></li>
+            <li><a data-nav href="/tarifs">Tarifs</a></li>
+            <li><a data-nav href="/guide-releve-pdf-excel">Guide</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn-tete" href="/#atelier">Convertir un relevé</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+          <span class="menu-btn-traits" aria-hidden="true"></span><span class="menu-btn-texte">Menu</span>
+        </button>
+      </div>
+      <div class="menu" id="menu" data-menu hidden>
+        <nav class="cadre" aria-label="Menu">
+          <ul class="menu-liens">
+            <li><a href="/#atelier">Convertir un relevé</a></li>
+            <li><a href="/#controle">Le contrôle des soldes</a></li>
+            <li><a href="/#confidentialite">Confidentialité</a></li>
+            <li><a href="/#cabinets">Pour les cabinets</a></li>
+            <li><a href="/tarifs">Tarifs</a></li>
+            <li><a href="/guide-releve-pdf-excel">Guide : relevé PDF en Excel</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="contenu">{{contenu}}</main>
+    <footer class="pied">
+      <div class="cadre">
+        <div class="pied-total" aria-hidden="true" data-reveal="filet"></div>
+        <div class="pied-grille">
+          <div class="pied-marque">
+            <a class="marque marque-claire" href="/" aria-label="{{marque}}, accueil">
+              <svg class="marque-embleme" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+                <rect width="32" height="32" fill="#F4F4EF" />
+                <path d="M8.6 12.6l4.4 4.4 10.2-10.2" fill="none" stroke="#0D3A2B" stroke-width="2.6" stroke-linecap="square" />
+                <path d="M8 21.6h16M8 25.4h16" stroke="#0D3A2B" stroke-width="1.6" />
+              </svg>
+              <span class="marque-nom" translate="no">{{marque}}</span>
+            </a>
+            <p>Relevés bancaires PDF convertis en Excel, CSV ou OFX et rapprochés au centime, dans votre navigateur. Conçu en Normandie.</p>
+          </div>
+          <nav class="pied-col" aria-labelledby="pied-produit">
+            <h2 id="pied-produit">Produit</h2>
+            <ul>
+              <li><a href="/#atelier">Convertir un relevé</a></li>
+              <li><a href="/#controle">Le contrôle des soldes</a></li>
+              <li><a href="/tarifs">Tarifs</a></li>
+            </ul>
+          </nav>
+          <nav class="pied-col" aria-labelledby="pied-ressources">
+            <h2 id="pied-ressources">Ressources</h2>
+            <ul>
+              <li><a href="/guide-releve-pdf-excel">Guide du relevé PDF en Excel</a></li>
+              <li><a href="/#cabinets">Pour les cabinets</a></li>
+              <li><a href="/#faq">Questions fréquentes</a></li>
+            </ul>
+          </nav>
+          <nav class="pied-col" aria-labelledby="pied-infos">
+            <h2 id="pied-infos">Le site</h2>
+            <ul>
+              <li><a href="/#confidentialite">Confidentialité</a></li>
+              <li><a href="/#banques">Banques validées</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="pied-bas">
+          <p>© 2026 {{marque}}. Site archivé.</p>
+          <p>{{marque}} n'est affilié à aucune banque. Les noms de banques indiquent seulement la compatibilité des relevés.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="/js/site.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,463 @@
+<section class="heros" aria-labelledby="titre-heros">
+  <div class="cadre heros-grille">
+    <h1 id="titre-heros" class="heros-titre">Vos relevés bancaires PDF en Excel, soldes vérifiés au&nbsp;centime.</h1>
+    <div class="heros-cote">
+      <p class="heros-chapeau">
+        {{marque}} extrait chaque opération du relevé, refait le calcul du solde comme un comptable et vous remet un fichier Excel, CSV ou OFX. Le PDF est lu
+        par votre navigateur&nbsp;: il ne part sur aucun serveur.
+      </p>
+      <div class="heros-actions">
+        <input type="file" id="fichier-heros" class="visuellement-cache" accept="application/pdf,.pdf" multiple data-fichiers />
+        <label class="btn btn-grand" for="fichier-heros"
+          >Déposer un relevé PDF<svg class="btn-fleche" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg
+        ></label>
+        <a class="lien" href="#controle">Voir comment le solde est contrôlé</a>
+      </div>
+      <p class="heros-note">Site archivé&nbsp;: l'atelier affiche un relevé fictif.</p>
+    </div>
+  </div>
+
+  <figure class="cadre equation" data-equation aria-labelledby="equation-legende">
+    <div class="equation-ligne">
+      <div class="terme">
+        <span class="terme-montant" data-montant="4215.30">4&nbsp;215,30</span>
+        <span class="terme-libelle">Solde initial imprimé</span>
+      </div>
+      <span class="equation-op"><span aria-hidden="true">+</span><span class="visuellement-cache">plus</span></span>
+      <div class="terme">
+        <span class="terme-montant terme-credit" data-montant="2800">2&nbsp;800,00</span>
+        <span class="terme-libelle">Crédits lus, 2 opérations</span>
+      </div>
+      <span class="equation-op"><span aria-hidden="true">&minus;</span><span class="visuellement-cache">moins</span></span>
+      <div class="terme">
+        <span class="terme-montant" data-montant="1410.90">1&nbsp;410,90</span>
+        <span class="terme-libelle">Débits lus, 3 opérations</span>
+      </div>
+      <span class="equation-op equation-egal"><span aria-hidden="true">=</span><span class="visuellement-cache">égale</span></span>
+      <div class="terme terme-solde">
+        <span class="terme-montant" data-montant="5604.40">5&nbsp;604,40</span>
+        <span class="double-filet" aria-hidden="true"></span>
+        <span class="terme-libelle">Solde final imprimé</span>
+      </div>
+    </div>
+    <figcaption class="equation-pied" id="equation-legende">
+      <span class="marque-ok"
+        ><svg class="trace" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+          <path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" /></svg
+        >Concordant au centime, écart de 0,00&nbsp;€</span
+      >
+      <span class="equation-fictif">Rapprochement d'un relevé fictif, à titre d'exemple.</span>
+    </figcaption>
+  </figure>
+
+  <p class="cadre heros-banques">
+    Validé sur de vrais relevés <strong>Crédit Agricole</strong>, <strong>BNP Paribas</strong>, <strong>Crédit Mutuel</strong>,
+    <strong>Banque Populaire</strong>, <strong>BoursoBank</strong> et <strong>Revolut</strong>.
+  </p>
+</section>
+
+<section class="atelier" id="atelier" aria-labelledby="titre-atelier">
+  <div class="cadre atelier-grille">
+    <div class="atelier-tete">
+      <h2 id="titre-atelier">Convertir un relevé</h2>
+      <ol class="gestes" id="methode" data-reveal="liste" aria-label="Fonctionnement en trois étapes">
+        <li>
+          <p><strong>Déposez</strong> le PDF tel que la banque le fournit, un ou plusieurs à la fois.</p>
+        </li>
+        <li>
+          <p><strong>Lisez</strong> le contrôle&nbsp;: soldes concordants, écart détecté ou à vérifier.</p>
+        </li>
+        <li>
+          <p><strong>Téléchargez</strong> en Excel, CSV ou OFX, ou réunissez tout dans un seul classeur.</p>
+        </li>
+      </ol>
+    </div>
+    <div class="atelier-plan">
+      <input type="file" id="fichiers" class="visuellement-cache" accept="application/pdf,.pdf" multiple data-fichiers />
+      <label class="depot" id="depot" for="fichiers" data-reveal>
+        <svg class="depot-icone" viewBox="0 0 40 48" width="40" height="48" aria-hidden="true">
+          <path d="M1 1h26l12 12v34H1z" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M27 1v12h12" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M8 24h24M8 30h24M8 36h16" stroke="currentColor" stroke-width="1.5" />
+          <path d="M8 40.5h24M8 43h24" stroke="currentColor" stroke-width="1" />
+        </svg>
+        <span class="depot-titre">Déposez vos relevés PDF ici</span>
+        <span class="depot-texte">ou choisissez-les sur votre ordinateur. Plusieurs fichiers à la fois si besoin.</span>
+        <span class="btn">Choisir des fichiers</span>
+      </label>
+      <ul class="depot-notes">
+        <li>Version archivée&nbsp;: le PDF n'est pas lu</li>
+        <li>Le résultat affiché est un relevé fictif</li>
+        <li>Exports CSV de l'exemple</li>
+      </ul>
+      <p class="etat" id="etat" role="status" aria-live="polite"></p>
+      <div class="resultats" id="resultats"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section controle" id="controle" aria-labelledby="titre-controle">
+  <div class="cadre controle-grille">
+    <div class="controle-texte" data-reveal>
+      <h2 id="titre-controle">Chaque relevé est rapproché avant d'être exporté.</h2>
+      <p>Un convertisseur PDF générique recopie la mise en page. S'il saute une ligne ou lit un débit comme un crédit, vous le découvrez à la clôture.</p>
+      <p>
+        {{marque}} lit le solde de début et le solde de fin imprimés par la banque, additionne les opérations extraites et compare. Au moindre centime d'écart,
+        le relevé est signalé en rouge et le fichier ne doit pas être utilisé tel quel.
+      </p>
+      <p>Quand la banque imprime un solde après chaque opération, le contrôle se fait aussi ligne par ligne, et l'écart est localisé.</p>
+    </div>
+    <div class="demo" data-demo data-reveal="registre">
+      <p class="demo-consigne" id="demo-consigne">Essayez&nbsp;: décochez une opération, comme si la lecture l'avait manquée.</p>
+      <table class="registre demo-table" aria-describedby="demo-consigne">
+        <caption class="visuellement-cache">
+          Relevé fictif de novembre 2026, cinq opérations
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" class="demo-case"><span class="visuellement-cache">Opération lue</span></th>
+            <th scope="col" class="date">Date</th>
+            <th scope="col">Libellé</th>
+            <th scope="col" class="num">Montant</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="demo-case"><input type="checkbox" checked data-centimes="184000" aria-label="Lue : virement reçu, facture F-2026-118" /></td>
+            <td class="date">03/11</td>
+            <td>Virement reçu, facture F&#8209;2026&#8209;118</td>
+            <td class="num credit">+&nbsp;1&nbsp;840,00</td>
+          </tr>
+          <tr>
+            <td class="demo-case"><input type="checkbox" checked data-centimes="-61200" aria-label="Lue : prélèvement cotisations sociales" /></td>
+            <td class="date">05/11</td>
+            <td>Prélèvement cotisations sociales</td>
+            <td class="num">&minus;&nbsp;612,00</td>
+          </tr>
+          <tr>
+            <td class="demo-case"><input type="checkbox" checked data-centimes="-4890" aria-label="Lue : carte, fournitures de bureau" /></td>
+            <td class="date">12/11</td>
+            <td>Carte, fournitures de bureau</td>
+            <td class="num">&minus;&nbsp;48,90</td>
+          </tr>
+          <tr>
+            <td class="demo-case"><input type="checkbox" checked data-centimes="96000" aria-label="Lue : virement reçu, facture F-2026-121" /></td>
+            <td class="date">18/11</td>
+            <td>Virement reçu, facture F&#8209;2026&#8209;121</td>
+            <td class="num credit">+&nbsp;960,00</td>
+          </tr>
+          <tr>
+            <td class="demo-case"><input type="checkbox" checked data-centimes="-75000" aria-label="Lue : prélèvement loyer du local" /></td>
+            <td class="date">26/11</td>
+            <td>Prélèvement loyer du local</td>
+            <td class="num">&minus;&nbsp;750,00</td>
+          </tr>
+        </tbody>
+      </table>
+      <dl class="demo-calcul">
+        <div>
+          <dt>Solde initial imprimé</dt>
+          <dd>4&nbsp;215,30&nbsp;€</dd>
+        </div>
+        <div>
+          <dt>Opérations lues</dt>
+          <dd data-demo-ops>+&nbsp;1&nbsp;389,10&nbsp;€</dd>
+        </div>
+        <div class="demo-calcule">
+          <dt>Solde calculé</dt>
+          <dd data-demo-calcule>5&nbsp;604,40&nbsp;€</dd>
+        </div>
+        <div>
+          <dt>Solde final imprimé</dt>
+          <dd>5&nbsp;604,40&nbsp;€</dd>
+        </div>
+      </dl>
+      <p class="demo-verdict" data-demo-verdict data-etat="ok" role="status">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path data-ok d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path data-ko d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" /></svg
+        ><span data-demo-texte>Soldes concordants, écart de 0,00&nbsp;€</span>
+      </p>
+      <p class="legende">Exemple fictif. Le même calcul figure dans l'onglet «&nbsp;Contrôle&nbsp;» de chaque fichier Excel.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section confid" id="confidentialite" aria-labelledby="titre-confid">
+  <div class="cadre">
+    <div class="confid-tete" data-reveal>
+      <h2 id="titre-confid">Le relevé reste sur votre ordinateur.</h2>
+      <p class="intro">
+        Un relevé bancaire contient des données sensibles, souvent celles de vos clients. {{marque}} est construit pour qu'aucune copie n'existe ailleurs que
+        chez vous.
+      </p>
+    </div>
+    <div class="confid-grille">
+      <dl class="faits" data-reveal="liste">
+        <div>
+          <dt>Lecture dans le navigateur</dt>
+          <dd>Le PDF est ouvert, analysé et converti sur votre poste. Aucun relevé, libellé ou montant n'est transmis à un serveur.</dd>
+        </div>
+        <div>
+          <dt>Vérifiable par vous-même</dt>
+          <dd>Chargez la page, coupez la connexion, déposez un relevé&nbsp;: la conversion fonctionne toujours.</dd>
+        </div>
+        <div>
+          <dt>Ni compte, ni pistage</dt>
+          <dd>Pas d'inscription pour convertir. Aucun cookie publicitaire, aucun outil de mesure d'audience tiers.</dd>
+        </div>
+        <div>
+          <dt>Des statistiques anonymes</dt>
+          <dd>Seuls le statut du contrôle et une tranche du nombre d'opérations sont comptés, sans adresse IP ni contenu.</dd>
+        </div>
+      </dl>
+      <aside class="reseau" data-reveal data-reseau aria-labelledby="reseau-titre">
+        <h3 id="reseau-titre" class="reseau-titre">
+          <span class="reseau-voyant" aria-hidden="true"></span><span data-reseau-etat>Votre navigateur est en ligne.</span>
+        </h3>
+        <p data-reseau-texte>Coupez le Wi-Fi maintenant, puis déposez un relevé dans l'atelier&nbsp;: la lecture se fait sans connexion.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section cabinets" id="cabinets" aria-labelledby="titre-cabinets">
+  <div class="cadre cabinets-grille">
+    <div class="cabinets-texte" data-reveal>
+      <h2 id="titre-cabinets">Pour les cabinets comptables et les entreprises.</h2>
+      <p>
+        Les relevés arrivent en PDF quand la synchronisation bancaire n'existe pas ou plus&nbsp;: clients non connectés, comptes clôturés, reprises
+        d'historique, dossiers de financement. {{marque}} remplace la ressaisie par une conversion contrôlée.
+      </p>
+      <ul class="coches">
+        <li>Plusieurs relevés traités à la suite, réunis dans un seul classeur si besoin</li>
+        <li>Dates au format jour/mois/année, montants à la française</li>
+        <li>Un statut de contrôle par relevé, pour savoir où porter votre attention</li>
+        <li>Relevés en français et en anglais, colonnes Débit et Crédit ou montant signé</li>
+      </ul>
+      <p class="cabinets-appel">Pensé en Normandie, avec des cabinets qui recevaient encore leurs relevés en PDF.</p>
+    </div>
+    <div class="cabinets-formats" data-reveal="registre">
+      <table class="registre formats">
+        <caption>
+          Formats de sortie
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Format</th>
+            <th scope="col">Contenu et usage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Excel <span>.xlsx</span></th>
+            <td>
+              Onglet «&nbsp;Opérations&nbsp;» (date, libellé, débit, crédit, montant signé) et onglet «&nbsp;Contrôle&nbsp;» avec les soldes et le résultat du
+              rapprochement.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">CSV français</th>
+            <td>Point-virgule, virgule décimale, UTF-8&nbsp;: s'ouvre directement dans Excel en français.</td>
+          </tr>
+          <tr>
+            <th scope="row">CSV international</th>
+            <td>Virgule, point décimal, dates AAAA-MM-JJ, pour les outils réglés en anglais et les scripts.</td>
+          </tr>
+          <tr>
+            <th scope="row">OFX <span>1.0.2</span></th>
+            <td>Format d'échange bancaire standard, pour les logiciels comptables et de gestion qui l'importent.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="cadre banques" id="banques">
+    <h3 class="banques-titre">Banques validées sur de vrais relevés</h3>
+    <ul class="banques-liste" data-reveal="liste">
+      <li><span class="banque-nom">Crédit Agricole</span><span class="banque-statut">Soldes concordants</span></li>
+      <li><span class="banque-nom">BNP Paribas</span><span class="banque-statut">Soldes concordants</span></li>
+      <li><span class="banque-nom">Banque Populaire</span><span class="banque-statut">Soldes concordants</span></li>
+      <li><span class="banque-nom">Crédit Mutuel</span><span class="banque-statut">Soldes concordants</span></li>
+      <li><span class="banque-nom">BoursoBank</span><span class="banque-statut">Soldes concordants</span></li>
+      <li><span class="banque-nom">Revolut</span><span class="banque-statut">Soldes concordants</span></li>
+    </ul>
+    <p class="banques-texte">
+      Les autres relevés présentés en colonnes Débit et Crédit, en montant signé ou avec un solde après chaque opération sont aussi lus. Si votre banque est mal
+      lue, le contrôle des soldes vous le signale,.
+    </p>
+  </div>
+</section>
+
+<section class="section tarifs" id="tarifs" aria-labelledby="titre-tarifs">
+  <div class="cadre">
+    <div class="section-tete" data-reveal>
+      <h2 id="titre-tarifs">Gratuit pendant la phase de test.</h2>
+      <p class="intro">Rien n'est en vente aujourd'hui. Voici les formules envisagées pour la suite&nbsp;; votre avis peut les faire évoluer.</p>
+    </div>
+    {{> formules}}
+    <p class="tarifs-note">Prix indicatifs, susceptibles d'évoluer avant le lancement. <a class="lien" href="/tarifs">Le détail des formules</a></p>
+  </div>
+</section>
+
+<section class="section faq" id="faq" aria-labelledby="titre-faq">
+  <div class="cadre faq-grille">
+    <h2 id="titre-faq" data-reveal>Questions fréquentes</h2>
+    <div class="faq-liste" data-reveal="liste">
+      <details name="faq">
+        <summary>Quelles banques sont prises en charge&nbsp;?</summary>
+        <div class="faq-reponse">
+          <p>
+            Le moteur lit les tableaux à colonnes Débit et Crédit et les colonnes Montant signées, les deux présentations les plus courantes en France, ainsi
+            que les relevés en anglais. Il a été validé sur de vrais relevés Crédit Agricole, BNP Paribas, Crédit Mutuel, Banque Populaire, BoursoBank et
+            Revolut. Pour une autre banque, le contrôle des soldes vous dit si la lecture est fiable.
+          </p>
+        </div>
+      </details>
+      <details name="faq">
+        <summary>Pourquoi ne pas utiliser l'export CSV de ma banque&nbsp;?</summary>
+        <div class="faq-reponse">
+          <p>
+            Quand il existe, il se limite souvent aux opérations récentes et ses colonnes ne correspondent pas toujours à votre logiciel. Les anciens relevés,
+            les comptes clôturés et les PDF transmis par un client n'existent qu'en PDF.
+          </p>
+        </div>
+      </details>
+      <details name="faq">
+        <summary>Que signifie le statut «&nbsp;Écart détecté&nbsp;»&nbsp;?</summary>
+        <div class="faq-reponse">
+          <p>
+            La somme des opérations lues ne permet pas de passer du solde initial au solde final. Une opération a pu être mal lue ou oubliée. N'utilisez pas le
+            fichier sans vérification et, si possible, signalez le relevé pour que nous corrigions la lecture.
+          </p>
+        </div>
+      </details>
+      <details name="faq">
+        <summary>Les relevés scannés sont-ils acceptés&nbsp;?</summary>
+        <div class="faq-reponse">
+          <p>
+            Pas encore. L'outil lit les PDF «&nbsp;texte&nbsp;», ceux que l'on télécharge depuis l'espace client de la banque. Pour le savoir, essayez de
+            sélectionner un montant à la souris dans le PDF&nbsp;: si c'est possible, il sera lu.
+          </p>
+        </div>
+      </details>
+      <details name="faq">
+        <summary>Que contient le fichier Excel&nbsp;?</summary>
+        <div class="faq-reponse">
+          <p>
+            Un onglet «&nbsp;Opérations&nbsp;» (date, libellé, débit, crédit, montant signé) et un onglet «&nbsp;Contrôle&nbsp;» qui récapitule les soldes et le
+            résultat de la vérification pour chaque relevé.
+          </p>
+        </div>
+      </details>
+      <details name="faq">
+        <summary>Puis-je convertir les relevés de mes clients&nbsp;?</summary>
+        <div class="faq-reponse">
+          <p>
+            Oui, dans le cadre de votre mission. Rien n'étant envoyé sur un serveur, aucune donnée de vos clients ne transite par {{marque}}. Vous restez
+            responsable de la vérification du fichier avant son usage comptable.
+          </p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="largage" data-largage hidden>
+  <div class="largage-feuille">
+    <p class="largage-titre">Lâchez le relevé pour le convertir</p>
+    <p class="largage-texte">Il sera lu ici, dans votre navigateur.</p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "{{url}}/#organisation",
+        "name": "{{marque}}",
+        "url": "{{url}}/",
+        "logo": "{{url}}/img/embleme-180.png"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "{{url}}/#site",
+        "url": "{{url}}/",
+        "name": "{{marque}}",
+        "inLanguage": "fr-FR",
+        "publisher": { "@id": "{{url}}/#organisation" }
+      },
+      {
+        "@type": "WebApplication",
+        "name": "{{marque}}",
+        "url": "{{url}}/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Navigateur web",
+        "inLanguage": "fr-FR",
+        "description": "Conversion des relevés bancaires PDF en Excel, CSV ou OFX avec rapprochement automatique des soldes, entièrement dans le navigateur.",
+        "featureList": [
+          "Conversion PDF vers Excel, CSV et OFX",
+          "Rapprochement des soldes au centime",
+          "Traitement local sans envoi du relevé",
+          "Fusion de plusieurs relevés"
+        ],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Gratuit pendant la phase de test" },
+        "publisher": { "@id": "{{url}}/#organisation" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Quelles banques sont prises en charge ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Le moteur lit les tableaux à colonnes Débit et Crédit et les colonnes Montant signées, ainsi que les relevés en anglais. Il a été validé sur de vrais relevés Crédit Agricole, BNP Paribas, Crédit Mutuel, Banque Populaire, BoursoBank et Revolut. Pour une autre banque, le contrôle des soldes indique si la lecture est fiable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Pourquoi ne pas utiliser l'export CSV de ma banque ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Quand il existe, il se limite souvent aux opérations récentes et ses colonnes ne correspondent pas toujours au logiciel. Les anciens relevés, les comptes clôturés et les PDF transmis par un client n'existent qu'en PDF."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Que signifie le statut « Écart détecté » ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La somme des opérations lues ne permet pas de passer du solde initial au solde final. Une opération a pu être mal lue ou oubliée : le fichier ne doit pas être utilisé sans vérification."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Les relevés scannés sont-ils acceptés ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Pas encore. L'outil lit les PDF texte, téléchargés depuis l'espace client de la banque." }
+          },
+          {
+            "@type": "Question",
+            "name": "Que contient le fichier Excel ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Un onglet Opérations (date, libellé, débit, crédit, montant signé) et un onglet Contrôle qui récapitule les soldes et le résultat de la vérification pour chaque relevé."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Puis-je convertir les relevés de mes clients ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui, dans le cadre de votre mission. Rien n'étant envoyé sur un serveur, aucune donnée des clients ne transite par l'outil."
+            }
+          }
+        ]
+      }
+    ]
+  }
+</script>
+<script type="module" src="/js/atelier.js"></script>
